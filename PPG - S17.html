@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<!--
+  The Tournament Director
+  Copyright (c) 2004 - 2020 Corey Cooper
+-->
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Texas Hold Em Poker Tournament League, Rochester NY</title>
+  </head>
+
+  <style type="text/css">
+html {
+  font-family: Segoe UI;
+  font-size: 10pt;
+}
+
+body {
+  background-color: #fff;
+}
+
+.infoTable {
+  border: 2px solid #000;
+  border-radius: 6px;
+  font-size: 1.0rem;
+  background-color: #000;
+  color: #fdf03ff6;
+  text-align: center;
+  display: inline-block;
+}
+
+.tableHeader {
+  padding: 8px;
+  background-color: #000;
+  color: #fdf03ff6;
+  text-align: center;
+}
+
+.eventname {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.description {
+  font-weight: bold;
+}
+
+.statsTable {
+  padding: 8px;
+  background-color: #fff;
+  color: #000;
+  border-radius: 6px;
+}
+
+.statsColumnHeader {
+  font-weight: bold;
+  background-color:#fdf03ff6;
+}
+
+.statsColumn {
+  padding: 5px 5px;
+  white-space: nowrap;
+}
+
+.odd {
+  background-color: #fdf03ff6;
+}
+
+.even {
+}
+
+.playerImageContainer {
+  border: 1px solid #000;
+  border-radius: 50%;
+  background-color: #fff;
+  width: 50px;
+  height: 50px;
+}
+
+.playerImageWidthWise {
+  width: 48px;
+}
+
+.playerImageHeightWise {
+  height: 48px;
+}
+
+/* TOC crown superscript styling */
+.toc-crown {
+  font-size: 0.7em;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+  </style>
+
+  <script>
+
+
+var TDSort = (function() {
+  // the column index on which we are sorting
+  var sortIndex = -1;
+  // was the last sort a reverse sort?
+  var reverseSort = false;
+  // not going to try too hard for browser compatibility - just check for IE or non-IE
+  var mTextKey = document.all ? "innerText" : "textContent";
+  var mTableID = "";
+  var mHeaderRowID = "";
+  var mData = [{Index: 0, Columns: [{Text: "Zeke H", HTML: "Zeke H", SortValue: "zeke h", Align: "left"}, {Text: "20.989", HTML: "20.989", SortValue: 20.988999999999997, Align: "right"}, {Text: "2.043", HTML: "2.043", SortValue: 2.0432, Align: "right"}, {Text: "1.030", HTML: "1.030", SortValue: 1.0299, Align: "right"}, {Text: "1.803", HTML: "1.803", SortValue: 1.8033, Align: "right"}, {Text: "4.845", HTML: "4.845", SortValue: 4.8449, Align: "right"}, {Text: "5.227", HTML: "5.227", SortValue: 5.2267, Align: "right"}, {Text: "1.268", HTML: "1.268", SortValue: 1.2685, Align: "right"}, {Text: "1.031", HTML: "1.031", SortValue: 1.0311, Align: "right"}, {Text: "3.741", HTML: "3.741", SortValue: 3.7414, Align: "right"}]}, {Index: 1, Columns: [{Text: "Kay C~~", HTML: "Kay C~~", SortValue: "kay c~~", Align: "left"}, {Text: "17.572", HTML: "17.572", SortValue: 17.572400000000002, Align: "right"}, {Text: "5.239", HTML: "5.239", SortValue: 5.2385, Align: "right"}, {Text: "3.476", HTML: "3.476", SortValue: 3.4762, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.081", HTML: "1.081", SortValue: 1.0805, Align: "right"}, {Text: "2.749", HTML: "2.749", SortValue: 2.7486, Align: "right"}, {Text: "2.412", HTML: "2.412", SortValue: 2.4121, Align: "right"}, {Text: "1.547", HTML: "1.547", SortValue: 1.5467, Align: "right"}, {Text: "1.070", HTML: "1.070", SortValue: 1.0698, Align: "right"}]}, {Index: 2, Columns: [{Text: "Brenda B*", HTML: "Brenda B*", SortValue: "brenda b*", Align: "left"}, {Text: "17.000", HTML: "17.000", SortValue: 17.0005, Align: "right"}, {Text: "1.449", HTML: "1.449", SortValue: 1.4487, Align: "right"}, {Text: "1.282", HTML: "1.282", SortValue: 1.2823, Align: "right"}, {Text: "2.431", HTML: "2.431", SortValue: 2.4314, Align: "right"}, {Text: "1.260", HTML: "1.260", SortValue: 1.2597, Align: "right"}, {Text: "1.548", HTML: "1.548", SortValue: 1.5485, Align: "right"}, {Text: "5.428", HTML: "5.428", SortValue: 5.4276, Align: "right"}, {Text: "1.413", HTML: "1.413", SortValue: 1.4134, Align: "right"}, {Text: "2.189", HTML: "2.189", SortValue: 2.1889, Align: "right"}]}, {Index: 3, Columns: [{Text: "Dennis E", HTML: "Dennis E", SortValue: "dennis e", Align: "left"}, {Text: "14.386", HTML: "14.386", SortValue: 14.3858, Align: "right"}, {Text: "1.224", HTML: "1.224", SortValue: 1.2243, Align: "right"}, {Text: "1.069", HTML: "1.069", SortValue: 1.0695, Align: "right"}, {Text: "1.481", HTML: "1.481", SortValue: 1.4811, Align: "right"}, {Text: "1.132", HTML: "1.132", SortValue: 1.1323, Align: "right"}, {Text: "3.484", HTML: "3.484", SortValue: 3.4844, Align: "right"}, {Text: "1.501", HTML: "1.501", SortValue: 1.501, Align: "right"}, {Text: "2.941", HTML: "2.941", SortValue: 2.9412, Align: "right"}, {Text: "1.552", HTML: "1.552", SortValue: 1.552, Align: "right"}]}, {Index: 4, Columns: [{Text: "Tammy D", HTML: "Tammy D", SortValue: "tammy d", Align: "left"}, {Text: "14.379", HTML: "14.379", SortValue: 14.3792, Align: "right"}, {Text: "2.328", HTML: "2.328", SortValue: 2.3281, Align: "right"}, {Text: "2.742", HTML: "2.742", SortValue: 2.7421, Align: "right"}, {Text: "1.031", HTML: "1.031", SortValue: 1.0311, Align: "right"}, {Text: "2.548", HTML: "2.548", SortValue: 2.5478, Align: "right"}, {Text: "1.072", HTML: "1.072", SortValue: 1.0721, Align: "right"}, {Text: "1.739", HTML: "1.739", SortValue: 1.7387, Align: "right"}, {Text: "1.721", HTML: "1.721", SortValue: 1.7208, Align: "right"}, {Text: "1.198", HTML: "1.198", SortValue: 1.1985, Align: "right"}]}, {Index: 5, Columns: [{Text: "Alvaro F*", HTML: "Alvaro F*", SortValue: "alvaro f*", Align: "left"}, {Text: "13.987", HTML: "13.987", SortValue: 13.986999999999998, Align: "right"}, {Text: "1.035", HTML: "1.035", SortValue: 1.0347, Align: "right"}, {Text: "1.442", HTML: "1.442", SortValue: 1.442, Align: "right"}, {Text: "1.279", HTML: "1.279", SortValue: 1.2786, Align: "right"}, {Text: "1.435", HTML: "1.435", SortValue: 1.4354, Align: "right"}, {Text: "1.116", HTML: "1.116", SortValue: 1.1162, Align: "right"}, {Text: "2.117", HTML: "2.117", SortValue: 2.117, Align: "right"}, {Text: "4.412", HTML: "4.412", SortValue: 4.412, Align: "right"}, {Text: "1.151", HTML: "1.151", SortValue: 1.1511, Align: "right"}]}, {Index: 6, Columns: [{Text: "Nolan B~", HTML: "Nolan B~", SortValue: "nolan b~", Align: "left"}, {Text: "13.593", HTML: "13.593", SortValue: 13.593399999999999, Align: "right"}, {Text: "2.755", HTML: "2.755", SortValue: 2.7548, Align: "right"}, {Text: "1.545", HTML: "1.545", SortValue: 1.5449, Align: "right"}, {Text: "3.082", HTML: "3.082", SortValue: 3.0822, Align: "right"}, {Text: "1.191", HTML: "1.191", SortValue: 1.1914, Align: "right"}, {Text: "1.445", HTML: "1.445", SortValue: 1.4454, Align: "right"}, {Text: "1.159", HTML: "1.159", SortValue: 1.1591, Align: "right"}, {Text: "1.307", HTML: "1.307", SortValue: 1.3071, Align: "right"}, {Text: "1.109", HTML: "1.109", SortValue: 1.1085, Align: "right"}]}, {Index: 7, Columns: [{Text: "Jeff V**", HTML: "Jeff V**", SortValue: "jeff v**", Align: "left"}, {Text: "13.306", HTML: "13.306", SortValue: 13.3061, Align: "right"}, {Text: "3.492", HTML: "3.492", SortValue: 3.4922, Align: "right"}, {Text: "1.163", HTML: "1.163", SortValue: 1.1629, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.698", HTML: "1.698", SortValue: 1.6985, Align: "right"}, {Text: "2.039", HTML: "2.039", SortValue: 2.0386, Align: "right"}, {Text: "1.335", HTML: "1.335", SortValue: 1.3347, Align: "right"}, {Text: "1.085", HTML: "1.085", SortValue: 1.085, Align: "right"}, {Text: "2.494", HTML: "2.494", SortValue: 2.4942, Align: "right"}]}, {Index: 8, Columns: [{Text: "Jim B*", HTML: "Jim B*", SortValue: "jim b*", Align: "left"}, {Text: "13.093", HTML: "13.093", SortValue: 13.092600000000001, Align: "right"}, {Text: "1.552", HTML: "1.552", SortValue: 1.552, Align: "right"}, {Text: "1.219", HTML: "1.219", SortValue: 1.2187, Align: "right"}, {Text: "2.055", HTML: "2.055", SortValue: 2.0548, Align: "right"}, {Text: "1.035", HTML: "1.035", SortValue: 1.0347, Align: "right"}, {Text: "1.166", HTML: "1.166", SortValue: 1.1657, Align: "right"}, {Text: "2.854", HTML: "2.854", SortValue: 2.8543, Align: "right"}, {Text: "1.961", HTML: "1.961", SortValue: 1.9608, Align: "right"}, {Text: "1.252", HTML: "1.252", SortValue: 1.2516, Align: "right"}]}, {Index: 9, Columns: [{Text: "Beth W*", HTML: "Beth W*", SortValue: "beth w*", Align: "left"}, {Text: "13.026", HTML: "13.026", SortValue: 13.0262, Align: "right"}, {Text: "1.168", HTML: "1.168", SortValue: 1.1683, Align: "right"}, {Text: "2.034", HTML: "2.034", SortValue: 2.0338, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "3.230", HTML: "3.230", SortValue: 3.2298, Align: "right"}, {Text: "1.285", HTML: "1.285", SortValue: 1.2853, Align: "right"}, {Text: "1.210", HTML: "1.210", SortValue: 1.2105, Align: "right"}, {Text: "1.147", HTML: "1.147", SortValue: 1.1472, Align: "right"}, {Text: "2.951", HTML: "2.951", SortValue: 2.9513, Align: "right"}]}, {Index: 10, Columns: [{Text: "Tammy E*", HTML: "Tammy E*", SortValue: "tammy e*", Align: "left"}, {Text: "12.405", HTML: "12.405", SortValue: 12.404500000000002, Align: "right"}, {Text: "1.362", HTML: "1.362", SortValue: 1.3621, Align: "right"}, {Text: "2.317", HTML: "2.317", SortValue: 2.3174, Align: "right"}, {Text: "1.621", HTML: "1.621", SortValue: 1.6209, Align: "right"}, {Text: "1.340", HTML: "1.340", SortValue: 1.3398, Align: "right"}, {Text: "1.674", HTML: "1.674", SortValue: 1.6744, Align: "right"}, {Text: "1.072", HTML: "1.072", SortValue: 1.072, Align: "right"}, {Text: "1.220", HTML: "1.220", SortValue: 1.2201, Align: "right"}, {Text: "1.798", HTML: "1.798", SortValue: 1.7978, Align: "right"}]}, {Index: 11, Columns: [{Text: "Scott L", HTML: "Scott L", SortValue: "scott l", Align: "left"}, {Text: "10.992", HTML: "10.992", SortValue: 10.992400000000002, Align: "right"}, {Text: "1.075", HTML: "1.075", SortValue: 1.0745, Align: "right"}, {Text: "1.114", HTML: "1.114", SortValue: 1.1136, Align: "right"}, {Text: "1.370", HTML: "1.370", SortValue: 1.3698, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "2.323", HTML: "2.323", SortValue: 2.3229, Align: "right"}, {Text: "1.411", HTML: "1.411", SortValue: 1.4113, Align: "right"}, {Text: "2.320", HTML: "2.320", SortValue: 2.3202, Align: "right"}, {Text: "1.380", HTML: "1.380", SortValue: 1.3801, Align: "right"}]}, {Index: 12, Columns: [{Text: "Jeff K", HTML: "Jeff K", SortValue: "jeff k", Align: "left"}, {Text: "9.537", HTML: "9.537", SortValue: 9.5367, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "4.623", HTML: "4.623", SortValue: 4.6235, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.832", HTML: "1.832", SortValue: 1.8324, Align: "right"}, {Text: "1.113", HTML: "1.113", SortValue: 1.1133, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.968", HTML: "1.968", SortValue: 1.9675, Align: "right"}]}, {Index: 13, Columns: [{Text: "Jeremy W", HTML: "Jeremy W", SortValue: "jeremy w", Align: "left"}, {Text: "9.345", HTML: "9.345", SortValue: 9.3452, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.828", HTML: "1.828", SortValue: 1.828, Align: "right"}, {Text: "1.081", HTML: "1.081", SortValue: 1.0806, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.359", HTML: "1.359", SortValue: 1.359, Align: "right"}, {Text: "3.618", HTML: "3.618", SortValue: 3.6183, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.459", HTML: "1.459", SortValue: 1.4593, Align: "right"}]}, {Index: 14, Columns: [{Text: "Mike A", HTML: "Mike A", SortValue: "mike a", Align: "left"}, {Text: "8.283", HTML: "8.283", SortValue: 8.2829, Align: "right"}, {Text: "1.119", HTML: "1.119", SortValue: 1.1187, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.552", HTML: "1.552", SortValue: 1.552, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "5.612", HTML: "5.612", SortValue: 5.6122, Align: "right"}]}, {Index: 15, Columns: [{Text: "Mary W", HTML: "Mary W", SortValue: "mary w", Align: "left"}, {Text: "8.061", HTML: "8.061", SortValue: 8.0609, Align: "right"}, {Text: "1.678", HTML: "1.678", SortValue: 1.6781, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.202", HTML: "1.202", SortValue: 1.2022, Align: "right"}, {Text: "1.890", HTML: "1.890", SortValue: 1.8897, Align: "right"}, {Text: "1.222", HTML: "1.222", SortValue: 1.2215, Align: "right"}, {Text: "1.035", HTML: "1.035", SortValue: 1.0347, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.035", HTML: "1.035", SortValue: 1.0347, Align: "right"}]}, {Index: 16, Columns: [{Text: "Rich W", HTML: "Rich W", SortValue: "rich w", Align: "left"}, {Text: "6.539", HTML: "6.539", SortValue: 6.539000000000001, Align: "right"}, {Text: "1.837", HTML: "1.837", SortValue: 1.8365, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.137", HTML: "1.137", SortValue: 1.137, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.903", HTML: "1.903", SortValue: 1.9028, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.663", HTML: "1.663", SortValue: 1.6627, Align: "right"}]}, {Index: 17, Columns: [{Text: "Doug B", HTML: "Doug B", SortValue: "doug b", Align: "left"}, {Text: "5.214", HTML: "5.214", SortValue: 5.2144, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "5.214", HTML: "5.214", SortValue: 5.2144, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}]}, {Index: 18, Columns: [{Text: "Darlene W", HTML: "Darlene W", SortValue: "darlene w", Align: "left"}, {Text: "2.896", HTML: "2.896", SortValue: 2.8963, Align: "right"}, {Text: "1.288", HTML: "1.288", SortValue: 1.2882, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.608", HTML: "1.608", SortValue: 1.6081, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}]}, {Index: 19, Columns: [{Text: "Chris F", HTML: "Chris F", SortValue: "chris f", Align: "left"}, {Text: "2.153", HTML: "2.153", SortValue: 2.1532, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "2.153", HTML: "2.153", SortValue: 2.1532, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}]}, {Index: 20, Columns: [{Text: "Margaret B", HTML: "Margaret B", SortValue: "margaret b", Align: "left"}, {Text: "1.670", HTML: "1.670", SortValue: 1.6704, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.670", HTML: "1.670", SortValue: 1.6704, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}]}, {Index: 21, Columns: [{Text: "Fred P*", HTML: "Fred P*", SortValue: "fred p*", Align: "left"}, {Text: "1.356", HTML: "1.356", SortValue: 1.3558, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.356", HTML: "1.356", SortValue: 1.3558, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}]}, {Index: 22, Columns: [{Text: "Athena A", HTML: "Athena A", SortValue: "athena a", Align: "left"}, {Text: "1.312", HTML: "1.312", SortValue: 1.3116, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.312", HTML: "1.312", SortValue: 1.3116, Align: "right"}]}, {Index: 23, Columns: [{Text: "Staci T", HTML: "Staci T", SortValue: "staci t", Align: "left"}, {Text: "1.032", HTML: "1.032", SortValue: 1.0323, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "1.032", HTML: "1.032", SortValue: 1.0323, Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}, {Text: "", HTML: "", SortValue: "", Align: "right"}]}];
+  var mColumns = [{Key: "Name", Name: "Name"}, {Key: "Score", Name: "Overall Score"}, {Key: "0", Name: "S17G1L"}, {Key: "1", Name: "S17G2O"}, {Key: "2", Name: "S17G3LW"}, {Key: "3", Name: "S17G4LC"}, {Key: "4", Name: "S17G5L"}, {Key: "5", Name: "S17G6L"}, {Key: "6", Name: "S17G7LC"}, {Key: "7", Name: "S17G8L"}];
+  var mIndexCol = -1;
+
+
+
+  // initialize the page
+  function init(inTableID, inHeaderRowID) {
+    mTableID = inTableID;
+    mHeaderRowID = inHeaderRowID;
+
+    // install an onClick handler for each column header
+    var theRow = document.getElementById(mHeaderRowID);
+    var getSortFn = function(inIndex) { return function() { sortByColumn(inIndex); }; }
+
+    if(theRow) {
+      for(var i=0, iLen = theRow.cells.length; i < iLen; i++) {
+        if((i != mIndexCol) && (mColumns[i].Key != "_PlayerImage") && (mColumns[i].Key != "_HitmanImage")) {
+          theRow.cells[i].onclick = getSortFn(i);
+          theRow.cells[i].style.cursor = "pointer";
+        }
+      }
+    }
+
+    // put a reference to each row in the data, if we haven't already
+    var theRows = document.getElementById(mTableID).rows;
+
+    for(var i=0, iLen = mData.length; i < iLen; i++)
+      mData[i].Row = theRows[i + 1];
+  }
+
+
+
+  // sort fn
+  function sortRow(a, b) {
+    var aVal = a.Columns[sortIndex].SortValue;
+    var bVal = b.Columns[sortIndex].SortValue;
+
+    if((aVal === null) || (bVal === null)) {
+      // for equal values, fall back on the row index
+      if(aVal === bVal)
+        return a.Index - b.Index;
+
+      return aVal === null ? -1 : 1;
+    }
+
+    if(aVal < bVal)
+      return -1;
+    else if(aVal > bVal)
+      return 1;
+
+    // for equal values, fall back on the row index
+    return a.Index - b.Index;
+  }
+
+
+
+  function sortByColumn(inIndex) {
+    if(mData.length == 0)
+      return;
+
+    if(inIndex == sortIndex)
+      reverseSort = !reverseSort; // sorting the same column, again, so reverse the current sort
+    else
+      reverseSort = false; // if sorting on a new column, always reset to forward sort
+
+    sortIndex = inIndex;
+
+    var theTable = document.getElementById(mTableID);
+    var theParent = theTable.rows[0].parentNode;
+
+    // remove all rows, in current sort order (appears to be the fastest way)
+    for(var i=0, iLen = mData.length; i < iLen; i++)
+      theParent.removeChild(mData[i].Row);
+
+    // sort the rows
+    mData.sort(sortRow);
+
+    if(reverseSort)
+      mData.reverse();
+
+    // put the rows back in the new sorted order
+    // there may or may not be an empty row followed by a sum and average rows, so for an easy solution insert the
+    // rows before the header row, then pop the header row off and put it back in front of the first row
+    var theHeader = theParent.rows[0];
+
+    for(var i=0, iLen = mData.length; i < iLen; i++) {
+      // set the row's class to maintain even/odd row shading
+      mData[i].Row.className = (i % 2) ? "odd" : "even";
+      theParent.insertBefore(mData[i].Row, theHeader);
+    }
+
+    theParent.removeChild(theHeader);
+    theParent.insertBefore(theHeader, mData[0].Row);
+
+    // update the index column
+    if(mIndexCol >= 0) {
+      for(var i=0, iLen = mData.length; i < iLen; i++)
+        mData[i].Row.cells[mIndexCol][mTextKey] = "" + (i+1);
+    }
+  }
+
+
+
+  return {
+    init: init
+  };
+
+}());
+
+  </script>
+
+  <body onLoad="if(TDSort) { TDSort.init('pTable', 'pColumns') }">
+<script>
+(function () {
+  function showFatalError(msg, src, line, col) {
+    var details = src ? ' (' + src + ':' + (line || '?') + (col ? ':' + col : '') + ')' : '';
+    document.body.innerHTML =
+      '<div style="background:#b00020;color:white;font-family:Arial, sans-serif;' +
+      'padding:20px;font-size:16px;font-weight:bold;">' +
+      'EXPORT ERROR: ' + msg + details +
+      '</div>';
+  }
+
+  window.addEventListener('error', function (e) {
+    showFatalError(e.message || 'Unknown error', e.filename, e.lineno, e.colno);
+  });
+
+  window.addEventListener('unhandledrejection', function () {
+    showFatalError('Unhandled promise rejection', '', '', '');
+  });
+})();
+</script>
+
+
+    <div style="text-align: center">
+      <div class="infoTable">
+        <div class="tableHeader">
+          <div class="eventname" align="center">S17 PPG Stats (click column header to sort)</div>
+	  <p style="font-size:10px">An Asterisk indicates a season championship victory</p>
+          <p style="font-size:10px">A Crown indicates a TOC victory</p>
+
+          <div class="description" align="center">Score</div>
+        </div>
+
+        <table id="pTable" border="0" cellspacing="0" class="statsTable">
+            <tr id="pColumns">
+    <td valign="middle" align="left" class="statsColumn statsColumnHeader">Name</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">Overall Score</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G1L</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G2O</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G3LW</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G4LC</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G5L</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G6L</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G7LC</td>
+    <td valign="middle" align="right" class="statsColumn statsColumnHeader">S17G8L</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Zeke H</td>
+    <td align="right" class="statsColumn">20.989</td>
+    <td align="right" class="statsColumn">2.043</td>
+    <td align="right" class="statsColumn">1.030</td>
+    <td align="right" class="statsColumn">1.803</td>
+    <td align="right" class="statsColumn">4.845</td>
+    <td align="right" class="statsColumn">5.227</td>
+    <td align="right" class="statsColumn">1.268</td>
+    <td align="right" class="statsColumn">1.031</td>
+    <td align="right" class="statsColumn">3.741</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Kay C~~</td>
+    <td align="right" class="statsColumn">17.572</td>
+    <td align="right" class="statsColumn">5.239</td>
+    <td align="right" class="statsColumn">3.476</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.081</td>
+    <td align="right" class="statsColumn">2.749</td>
+    <td align="right" class="statsColumn">2.412</td>
+    <td align="right" class="statsColumn">1.547</td>
+    <td align="right" class="statsColumn">1.070</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Brenda B*</td>
+    <td align="right" class="statsColumn">17.000</td>
+    <td align="right" class="statsColumn">1.449</td>
+    <td align="right" class="statsColumn">1.282</td>
+    <td align="right" class="statsColumn">2.431</td>
+    <td align="right" class="statsColumn">1.260</td>
+    <td align="right" class="statsColumn">1.548</td>
+    <td align="right" class="statsColumn">5.428</td>
+    <td align="right" class="statsColumn">1.413</td>
+    <td align="right" class="statsColumn">2.189</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Dennis E</td>
+    <td align="right" class="statsColumn">14.386</td>
+    <td align="right" class="statsColumn">1.224</td>
+    <td align="right" class="statsColumn">1.069</td>
+    <td align="right" class="statsColumn">1.481</td>
+    <td align="right" class="statsColumn">1.132</td>
+    <td align="right" class="statsColumn">3.484</td>
+    <td align="right" class="statsColumn">1.501</td>
+    <td align="right" class="statsColumn">2.941</td>
+    <td align="right" class="statsColumn">1.552</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Tammy D</td>
+    <td align="right" class="statsColumn">14.379</td>
+    <td align="right" class="statsColumn">2.328</td>
+    <td align="right" class="statsColumn">2.742</td>
+    <td align="right" class="statsColumn">1.031</td>
+    <td align="right" class="statsColumn">2.548</td>
+    <td align="right" class="statsColumn">1.072</td>
+    <td align="right" class="statsColumn">1.739</td>
+    <td align="right" class="statsColumn">1.721</td>
+    <td align="right" class="statsColumn">1.198</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Alvaro F*</td>
+    <td align="right" class="statsColumn">13.987</td>
+    <td align="right" class="statsColumn">1.035</td>
+    <td align="right" class="statsColumn">1.442</td>
+    <td align="right" class="statsColumn">1.279</td>
+    <td align="right" class="statsColumn">1.435</td>
+    <td align="right" class="statsColumn">1.116</td>
+    <td align="right" class="statsColumn">2.117</td>
+    <td align="right" class="statsColumn">4.412</td>
+    <td align="right" class="statsColumn">1.151</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Nolan B~</td>
+    <td align="right" class="statsColumn">13.593</td>
+    <td align="right" class="statsColumn">2.755</td>
+    <td align="right" class="statsColumn">1.545</td>
+    <td align="right" class="statsColumn">3.082</td>
+    <td align="right" class="statsColumn">1.191</td>
+    <td align="right" class="statsColumn">1.445</td>
+    <td align="right" class="statsColumn">1.159</td>
+    <td align="right" class="statsColumn">1.307</td>
+    <td align="right" class="statsColumn">1.109</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Jeff V**</td>
+    <td align="right" class="statsColumn">13.306</td>
+    <td align="right" class="statsColumn">3.492</td>
+    <td align="right" class="statsColumn">1.163</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.698</td>
+    <td align="right" class="statsColumn">2.039</td>
+    <td align="right" class="statsColumn">1.335</td>
+    <td align="right" class="statsColumn">1.085</td>
+    <td align="right" class="statsColumn">2.494</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Jim B*</td>
+    <td align="right" class="statsColumn">13.093</td>
+    <td align="right" class="statsColumn">1.552</td>
+    <td align="right" class="statsColumn">1.219</td>
+    <td align="right" class="statsColumn">2.055</td>
+    <td align="right" class="statsColumn">1.035</td>
+    <td align="right" class="statsColumn">1.166</td>
+    <td align="right" class="statsColumn">2.854</td>
+    <td align="right" class="statsColumn">1.961</td>
+    <td align="right" class="statsColumn">1.252</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Beth W*</td>
+    <td align="right" class="statsColumn">13.026</td>
+    <td align="right" class="statsColumn">1.168</td>
+    <td align="right" class="statsColumn">2.034</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">3.230</td>
+    <td align="right" class="statsColumn">1.285</td>
+    <td align="right" class="statsColumn">1.210</td>
+    <td align="right" class="statsColumn">1.147</td>
+    <td align="right" class="statsColumn">2.951</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Tammy E*</td>
+    <td align="right" class="statsColumn">12.405</td>
+    <td align="right" class="statsColumn">1.362</td>
+    <td align="right" class="statsColumn">2.317</td>
+    <td align="right" class="statsColumn">1.621</td>
+    <td align="right" class="statsColumn">1.340</td>
+    <td align="right" class="statsColumn">1.674</td>
+    <td align="right" class="statsColumn">1.072</td>
+    <td align="right" class="statsColumn">1.220</td>
+    <td align="right" class="statsColumn">1.798</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Scott L</td>
+    <td align="right" class="statsColumn">10.992</td>
+    <td align="right" class="statsColumn">1.075</td>
+    <td align="right" class="statsColumn">1.114</td>
+    <td align="right" class="statsColumn">1.370</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">2.323</td>
+    <td align="right" class="statsColumn">1.411</td>
+    <td align="right" class="statsColumn">2.320</td>
+    <td align="right" class="statsColumn">1.380</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Jeff K</td>
+    <td align="right" class="statsColumn">9.537</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">4.623</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.832</td>
+    <td align="right" class="statsColumn">1.113</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.968</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Jeremy W</td>
+    <td align="right" class="statsColumn">9.345</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.828</td>
+    <td align="right" class="statsColumn">1.081</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.359</td>
+    <td align="right" class="statsColumn">3.618</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.459</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Mike A</td>
+    <td align="right" class="statsColumn">8.283</td>
+    <td align="right" class="statsColumn">1.119</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.552</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">5.612</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Mary W</td>
+    <td align="right" class="statsColumn">8.061</td>
+    <td align="right" class="statsColumn">1.678</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.202</td>
+    <td align="right" class="statsColumn">1.890</td>
+    <td align="right" class="statsColumn">1.222</td>
+    <td align="right" class="statsColumn">1.035</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.035</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Rich W</td>
+    <td align="right" class="statsColumn">6.539</td>
+    <td align="right" class="statsColumn">1.837</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.137</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.903</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.663</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Doug B</td>
+    <td align="right" class="statsColumn">5.214</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">5.214</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Darlene W</td>
+    <td align="right" class="statsColumn">2.896</td>
+    <td align="right" class="statsColumn">1.288</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.608</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Chris F</td>
+    <td align="right" class="statsColumn">2.153</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">2.153</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Margaret B</td>
+    <td align="right" class="statsColumn">1.670</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.670</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Fred P*</td>
+    <td align="right" class="statsColumn">1.356</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.356</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn">Athena A</td>
+    <td align="right" class="statsColumn">1.312</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.312</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn">Staci T</td>
+    <td align="right" class="statsColumn">1.032</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">1.032</td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+  </tr>
+  <tr class="even">
+    <td colspan=100>&nbsp;</td>
+  </tr>
+  <tr class="odd">
+    <td align="left" class="statsColumn"></td>
+    <td align="right" class="statsColumn"></td>
+    <td align="right" class="statsColumn">30.643</td>
+    <td align="right" class="statsColumn">30.502</td>
+    <td align="right" class="statsColumn">24.197</td>
+    <td align="right" class="statsColumn">26.390</td>
+    <td align="right" class="statsColumn">30.574</td>
+    <td align="right" class="statsColumn">32.784</td>
+    <td align="right" class="statsColumn">22.106</td>
+    <td align="right" class="statsColumn">34.933</td>
+  </tr>
+  <tr class="even">
+    <td align="left" class="statsColumn"></td>
+    <td align="right" class="statsColumn">9.672</td>
+    <td align="right" class="statsColumn">1.915</td>
+    <td align="right" class="statsColumn">1.906</td>
+    <td align="right" class="statsColumn">1.861</td>
+    <td align="right" class="statsColumn">1.885</td>
+    <td align="right" class="statsColumn">1.911</td>
+    <td align="right" class="statsColumn">1.928</td>
+    <td align="right" class="statsColumn">1.842</td>
+    <td align="right" class="statsColumn">1.941</td>
+  </tr>
+
+        </table>
+      </div>
+    </div>
+<p align="center"> <a href="Standings.html">Standings</a> <br> <a href="https://www.holdemhive.com">Home</a> </p>
+
+<script>
+(function () {
+  // Crown symbol (HTML entity). Swap if you prefer a different glyph.
+  var CROWN = '&#9819;';
+
+  // Header labels that should be treated as the "player display" column.
+  // Add/remove aliases here to match your exporter.
+  var PLAYER_HEADER_ALIASES = ['name'];
+
+  // If header detection fails, fall back to scanning for '~' in the row cells.
+  var ENABLE_TILDE_SCAN_FALLBACK = true;
+
+  function normalizeHeaderText(s) {
+    return (s || '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function findPlayerColumnIndex() {
+    var headerRow = document.querySelector('#pColumns');
+    if (!headerRow) return -1;
+
+    // Prefer <th>, but some exports use <td> in header rows
+    var headerCells = headerRow.querySelectorAll('th, td');
+    if (!headerCells || headerCells.length === 0) return -1;
+
+    for (var i = 0; i < headerCells.length; i++) {
+      var label = normalizeHeaderText(headerCells[i].textContent);
+      if (PLAYER_HEADER_ALIASES.indexOf(label) >= 0) return i;
+    }
+    return -1;
+  }
+
+  function applyCrowns() {
+    var rows = document.querySelectorAll('#pTable tr');
+    if (!rows || rows.length === 0) return;
+
+    var playerCol = findPlayerColumnIndex();
+
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      if (row.id === 'pColumns') continue;
+
+      var cells = row.querySelectorAll('td');
+      if (!cells || cells.length === 0) continue;
+
+      var targetCell = null;
+
+      // 1) Use detected player column if available
+      if (playerCol >= 0 && playerCol < cells.length) {
+        targetCell = cells[playerCol];
+      }
+
+      // 2) Otherwise (or if the detected cell doesn't contain ~), optionally scan
+      if (ENABLE_TILDE_SCAN_FALLBACK) {
+        if (!targetCell || (targetCell.textContent || '').indexOf('~') < 0) {
+          for (var c = 0; c < cells.length; c++) {
+            if ((cells[c].textContent || '').indexOf('~') >= 0) {
+              targetCell = cells[c];
+              break;
+            }
+          }
+        }
+      }
+
+      if (!targetCell) continue;
+
+      var text = targetCell.textContent || '';
+      if (text.indexOf('~') < 0) continue;
+
+      // Count tildes (supports multiple crowns, e.g., "Bob ~~")
+      var matches = text.match(/~+/g);
+      var count = matches ? matches.join('').length : 0;
+
+      // Remove tildes from the visible name
+      var clean = text.replace(/~+/g, '');
+
+      // Build crown string
+      var crowns = '';
+      for (var k = 0; k < count; k++) crowns += CROWN;
+
+      targetCell.innerHTML = clean + '<span class="toc-crown">' + crowns + '</span>';
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyCrowns);
+  } else {
+    applyCrowns();
+  }
+})();
+</script>
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C1LX3R24E8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-C1LX3R24E8');
+</script>
+  </body>
+</html>
