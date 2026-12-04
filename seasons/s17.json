@@ -46,6 +46,7 @@
     {"date":"2026-11-12","type":"guest",   "label":"S17 G6 Hive->Webster", "winner": "Brenda B*"},
     {"date":"2026-11-19","type":"hive",   "label":"S17 G7", "winner": "Alvaro F*"},
     {"date":"2026-11-26","type":"holiday","label":"Happy Thanksgiving!!"},
-    {"date":"2026-12-03","type":"hive",   "label":"S17 G8", "winner": "Mike A"}
+    {"date":"2026-12-03","type":"hive",   "label":"S17 G8", "winner": "Mike A"},
+    {"date":"2026-12-10","type":"hive",   "label":"S17 Championship! \ud83d\udc51"},
   ]
 }
