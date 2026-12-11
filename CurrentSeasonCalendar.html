@@ -222,7 +222,7 @@ function getSeasonDigits(){
 // If a season parameter is present, use it; otherwise default season data to 17.
 // Note: Standings defaults to PPG.html when no season param is provided.
 const SEASON_QS   = getSeasonDigits();     // "" if no valid digits provided
-const SEASON_DATA = SEASON_QS || "17";     // used for loading season JSON
+const SEASON_DATA = SEASON_QS || "18";     // used for loading season JSON
 
 
 
@@ -502,7 +502,7 @@ function renderCalendar(events, assets, disclaimerText, monthOrder, legendItems)
 }
 
 async function loadSeason(){
-  const seasonParam = (qs("season") || "17").replace(/[^0-9]/g, "");
+  const seasonParam = SEASON_DATA;
   const candidates = [
     `seasons/s${seasonParam}.json`,
     `seasons/s${seasonParam}.json`.toLowerCase(),
