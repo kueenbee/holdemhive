@@ -9,7 +9,7 @@
     "season": 18,
     "prize_pool": "0"
   },
-  "season_complete": true,
+  "season_complete": false,
   "championship_date": "",
   "championship_spots": 9,
   "points_slots": 8,
