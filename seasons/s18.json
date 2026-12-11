@@ -1,0 +1,41 @@
+{
+  "_NEW_SEASON_CHANGE_GUIDE": "There are 5 required update lines for a new season. Update the fields on lines:  3, 5, 39.",
+  "season": 17,
+  "_CHANGE_SEASON_NUMBER": "<<< CHANGE THIS FOR NEW SEASON >>>",
+  "title": "Kueen$Bees Hold Em Hive \u2014 Season 18 Schedule",
+  "_CHANGE_TITLE": "<<< UPDATE SEASON NUMBER IN TITLE >>>",
+  "subtitle": null,
+  "_MONTH_ORDER_NOTE": "Valid values: forward or reverse",
+  "month_order": "forward",
+  "disclaimer": "Schedule subject to change.",
+  "links": [
+    {"label":"Home","href":"index.html"},
+    {"label":"Season Standings","href":"season-standings.html"}
+  ],
+  "assets": {
+    "logo": "images/Kueen$BeesPokerPatch.png",
+    "winner_ring": "images/GRingEmoji-Hive.png",
+    "season_champion_ring": "images/SRing-Hive.png",
+    "toc_champion_ring": "images/TOCRing-Hive.png"
+  },
+  "theme": {
+    "bg": "#0b0b0d",
+    "text": "#f4f4f6",
+    "muted": "#b9b9c2",
+    "hive": "#fdf03ff6",
+    "online": "#38d36f",
+    "guest": "#ff9a3c",
+    "holiday": "#ff0000"
+  },
+  "legend": [
+    {"key":"hive","label":"Hive"},
+    {"key":"online","label":"Online"},
+    {"key":"guest","label":"Guest Host"},
+    {"key":"holiday","label":"No Game"}    
+  ],
+  "_CHANGE_EVENTS_NOTE": "<<< UPDATE DATES / LABELS / WINNERS FOR NEW SEASON >>>",
+  "events": [
+    
+    {"date":"2026-11-17","type":"hive",   "label":"S18 G1"}
+  ]
+}
