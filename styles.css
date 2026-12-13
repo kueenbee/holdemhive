@@ -1,5 +1,4 @@
-<style>
-	body {
+body {
 	font-family: Arial, sans-serif;
 	margin: 0;
 	padding: 0;
@@ -8,10 +7,10 @@
 	header {
 	background-color: #ffffff;
 	text-align: center;
-	height: auto
+	height: auto;
 	padding: 0px;
-<!--	background-image: url("images/honecomb4.jpg");
--->
+/*	background-image: url("images/honecomb4.jpg");
+*/
 	}
 	
 	main {
@@ -44,4 +43,3 @@
 	min-width: 100%;
 	}
 	}
-	</style>
