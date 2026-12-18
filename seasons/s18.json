@@ -37,6 +37,8 @@
   "events": [
     
     {"date":"2026-12-17","type":"hive",   "label":"S18 G1", "winner": "Zeke H"},
+    {"date":"2026-12-24","type":"No Game","label":"Happy Holidays!!"},
+    {"date":"2026-12-31","type":"No Game","label":"Happy New Year!!"},
     {"date":"2027-01-07","type":"hive",   "label":"S18 G2"}
   ]
 }
